@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareTrack AI</title>
+</head>
+<body>
+    <h1>Patient Adherence System</h1>
+
+    <input type="text" id="name" placeholder="Patient Name">
+    <button onclick="addPatient()">Add Patient</button>
+
+    <div id="patients"></div>
+
+<script>
+let patients = [];
+
+function addPatient() {
+    let name = document.getElementById("name").value;
+
+    let patient = {
+        id: Date.now(),
+        name: name,
+        score: 100,
+        missed: 0
+    };
+
+    patients.push(patient);
+    display();
+}
+
+function update(id, status) {
+    let p = patients.find(x => x.id === id);
+
+    if (status === "missed") {
+        p.missed++;
+        p.score -= 10;
+
+        if (p.missed >= 3) {
+            alert("High Risk! Doctor notified.");
+        } else if (p.missed >= 2) {
+            alert("Reminder: You are missing doses!");
+        }
+    }
+
+    display();
+}
+
+function display() {
+    let html = "";
+
+    patients.forEach(p => {
+        html += `
+            <div style="border:1px solid black; margin:10px; padding:10px;">
+                <h3>${p.name}</h3>
+                <p>Score: ${p.score}</p>
+                <button onclick="update(${p.id}, 'taken')">Taken</button>
+                <button onclick="update(${p.id}, 'missed')">Missed</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("patients").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
